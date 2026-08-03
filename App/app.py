@@ -12,22 +12,24 @@ if 'df_experiment_results' not in st.session_state:
 
 st.header('Lanzar una moneda')
 
-chart = st.line_chart([0.5])
-
 def toss_coin(n):
-
     trial_outcomes = scipy.stats.bernoulli.rvs(p=0.5, size=n)
 
-    mean = None
-    outcome_no = 0
     outcome_1_count = 0
+    means = []
 
-    for r in trial_outcomes:
-        outcome_no +=1
+    chart_placeholder = st.empty()
+
+    for outcome_no, r in enumerate(trial_outcomes, start=1):
+
         if r == 1:
             outcome_1_count += 1
+
         mean = outcome_1_count / outcome_no
-        chart.add_rows([mean])
+        means.append(mean)
+
+        chart_placeholder.line_chart(means)
+
         time.sleep(0.05)
 
     return mean
